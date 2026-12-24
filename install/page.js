@@ -98,6 +98,7 @@ window.addEventListener("beforeunload", (e) => { if (busy) e.preventDefault(); }
 $("install").onclick = async () => {
   const chosen = $("what").value, which = NAMES[chosen];
   $("result").textContent = "";
+  $("panel").hidden = true;
   busy = true; ready();
   let lock = null;
   try { lock = await navigator.wakeLock?.request("screen"); } catch { /* not offered: carry on */ }
@@ -108,6 +109,7 @@ $("install").onclick = async () => {
       say(what === "erasing" ? `Erasing for ${which}. This can take over a minute. Do not touch anything.`
         : what === "writing" ? `Writing ${n} of ${of}, ${which}. Do not touch anything.` : `Sent: ${which}.`);
       if (what !== "sent") return;
+      $("panel").hidden = chosen === "stock";      // the panel needs our firmware
       $("result").textContent = (demo ? "DEMO: " : "") +
         "Everything was sent and answered. The unit should restart by itself.\n" +
         "Check that it lights as usual and passes sound. Then check that update mode still comes up." +
