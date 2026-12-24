@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>AVE-100 MIDI++: install</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 0 auto; padding: 1rem; }
+  .warn { border: 2px solid #b30; border-radius: 6px; padding: .5rem 1rem; }
+  button { font: inherit; padding: .4rem 1rem; }
+  progress { width: 100%; }
+  #status { font-weight: 600; white-space: pre-wrap; }
+  li { margin: .3rem 0; }
+</style>
+</head>
+<body>
+<h1>AVE-100: install firmware</h1>
+<p><a href="../index.html#install">Read this first: what you need and what can go wrong</a></p>
+<div class="warn">
+  <p><strong>UNTESTED ON A UNIT from this address.</strong> At your own risk. Once the install starts, the old firmware is probably
+  gone. If it fails, the unit may not start, and there is no proven way to recover it.</p>
+</div>
+<ol>
+  <li>Use Chrome or Edge on a computer, on mains power. Plug the unit straight into it by USB.
+      Close Audota's updater and any other copy of this page.</li>
+  <li>Take <code>AVE_100.mr</code> from Audota's own updater download. The file is read here and not uploaded.<br>
+      <input type="file" id="file" accept=".mr"><br>
+      <label>Install <select id="what">
+        <option value="chord">our firmware: USB-MIDI, panel control, MIDI clock, chord harmony (tried on one unit)</option>
+        <option value="stock">Audota's file as it is (back to the original firmware)</option>
+      </select></label></li>
+  <li>Unit off (switch on the back). Hold <b>Anti-Feedback + Recorder</b> and switch it on: both lights flash red.</li>
+  <li><button id="connect">Connect to the unit</button> <button id="demo">Use a demo unit</button></li>
+  <li><label><input type="checkbox" id="agree"> I accept that the unit could be left unusable.</label><br>
+      <button id="install" disabled>Install</button></li>
+  <li>Do not touch the cable or the power until the unit has restarted.</li>
+</ol>
+<progress id="bar" max="927" value="0"></progress>
+<p id="status" role="status">Choose the file, then connect.</p>
+<p id="result" role="alert" style="white-space: pre-wrap; font-weight: 600"></p>
+<script src="usbmidi-chord-patch.js"></script>
+<script src="loader.js"></script>
+<script src="sim.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

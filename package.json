@@ -1,0 +1,24 @@
+{
+  "name": "ave100-midiplusplus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AVE-100 MIDI++: firmware and browser panel for the Audota AVE-100.",
+  "license": "MIT",
+  "author": "Jonno",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "preact": "11.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

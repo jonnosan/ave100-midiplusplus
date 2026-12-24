@@ -1,0 +1,10 @@
+node_modules/
+dist/
+__pycache__/
+# never commit the maker's files or captures of a unit
+*.mr
+*.bin
+*.pcap
+*.zip
+*.exe
+*.dmg
