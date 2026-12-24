@@ -1,5 +1,7 @@
 # AVE-100 MIDI++
 
+![The Audota AVE-100 from above, lit](web/public/ave-100.jpg)
+
 Alternative firmware for the **Audota AVE-100** vocal processor, and its front panel as a web page:
 <https://ave100.jamtronix.com>.
 
