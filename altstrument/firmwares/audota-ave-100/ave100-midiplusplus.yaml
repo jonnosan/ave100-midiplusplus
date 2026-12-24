@@ -23,6 +23,10 @@ install_notes: >-
 brick_risk: true
 tags: [midi, usb-midi, vocals, harmony, looper]
 versions:
+  - version: "5"
+    date: 2026-12-24
+    url: https://ave100.jamtronix.com/install/
+    notes: The note guide keeps its octave through vibrato.
   - version: "4"
     date: 2026-12-24
     url: https://ave100.jamtronix.com/install/
