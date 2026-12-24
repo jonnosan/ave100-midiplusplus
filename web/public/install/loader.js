@@ -6,7 +6,7 @@
 "use strict";
 (function (root) {
   const STOCK_SHA256 = "bb66c171519dc0026136fc1630ef0ce9bf934d41085769de4e67d899dad03687";
-  const CHORD_SHA256 = "38c6b40f6b14ad92a0157dbc554ff49cb068c2749652934699df70a24235cd68"; // chord_test.py's build
+  const CHORD_SHA256 = "2e8fc9c3145f7160411bef70b3574781664e68d185144940833da351e70aab0f"; // chord_test.py's build
   const HEADER = 0x280, BLOCK = 512, BLOCKS = 911, ADDRESS = 0x00800080;
   const CHORD_BLOCKS = 927;                       // ours: 8 KB more than stock
   const MAX_BLOCKS = 1023;                        // below image offset 0x80000: the loader erases no further (U22)

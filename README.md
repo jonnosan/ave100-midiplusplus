@@ -16,7 +16,7 @@ It is Audota's firmware V1.2.0 with things added. An independent project, not ma
 - **The voice follows MIDI notes** (Key on KeyLearn, Scale on Chromatic).
 - **Harmony from MIDI chords:** up to three voices from keys held on a second channel.
 - **MIDI clock:** the Recorder can start and end on bar lines; the echo can take its time from the tempo.
-- **A settable MIDI channel,** kept through power-off. Changing between sound card and MIDI port (D + A) puts it back to 8.
+- **A settable MIDI channel,** kept through power-off.
 
 ## Install
 

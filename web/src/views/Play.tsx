@@ -137,7 +137,7 @@ function Channel({ m }: { m: Model }) {
         </label>
         <button id="savechannel" disabled={!m.features?.channel || n === m.channel} onClick={() => void m.saveChannel(n).then(() => setWant(null))}>Save in the unit</button>
       </div>
-      <p class="muted">Notes and knobs are on channel {m.channel}, chords on {chordChannel(m.channel)}. Saving writes it to the unit's flash, so it is kept through power-off. Changing between sound card and MIDI port (D + A) puts it back to 8.</p>
+      <p class="muted">Notes and knobs are on channel {m.channel}, chords on {chordChannel(m.channel)}. Saving writes it to the unit's flash, so it is kept through power-off.</p>
     </>
   );
 }

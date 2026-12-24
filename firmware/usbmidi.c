@@ -96,6 +96,7 @@ struct three { u32 w[3]; };                  /* copied whole: a few instructions
 #define RECORDS 4         /* the first record's word */
 #define SLOTS 13          /* controls where the latest value wins; CC 30, the looper, is queued instead */
 #define HOLD 200 /* panel loops of 10 ms: 2 s */
+#define PHRASE 13230 /* samples: 0.3 s */
 #define MAXDATA 256
 #define HEADER 0x56417DF0 /* F0 7D 41 56 */
 #define DEVICE_LEN 18
@@ -138,6 +139,8 @@ static struct state {
         volatile u32 len, phase;     /* the echo's length, 0 stock; changing it */
         u32 next, at, cand, age;
     } f;
+    volatile u32 gen; /* counts changes of the sounding note ... */
+    u32 used, heard;  /* ... the count the octave was chosen for, and when it was last used */
 } *const g = (struct state *)0x2001D100;
 _Static_assert(sizeof(struct state) <= SCRATCH_AT - 0x2001D100 && SCRATCH_AT + 256 <= 0x2001D098 + 0xC00, "RAM");
 
@@ -237,17 +240,20 @@ __attribute__((used)) void hook_sample(float l, float r)
     stock_meter(l, r);
 }
 
-/* E3, every sample while correcting: note / voice in the octave nearest the voice, within half an octave. */
+/* E3, every sample while correcting: note / voice in the octave nearest the voice. That octave is then kept through the
+ * phrase, so that vibrato near the halfway point does not flip it: until a new note, PHRASE samples with no pitch, or a
+ * shift of more than about 9 semitones. */
 __attribute__((used)) float hook_snap(float *p)
 {
     u32 on = ON;
-    float high = on ? 1.4556532f : g->stock_high; /* 6.5 semitones; the limits are used straight after this */
+    float high = on ? 1.7f : g->stock_high; /* 9.2 semitones each way; the limits are used straight after this */
     if (SHIFT_HIGH != high) {
         SHIFT_HIGH = high;
-        SHIFT_LOW = on ? 0.6869768f : g->stock_low;
+        SHIFT_LOW = on ? 0.5882353f : g->stock_low;
     }
     if (!on)
         return stock_snap(p);
+    u32 gen = g->gen; /* before the note: one that changes under us is then seen as new next sample */
     float v = p[2], t = g->count || g->age < HOLD ? g->hz : 0;
     if (t <= 0 || g->sib || !(v > 40.0f))
         return 1.0f;
@@ -256,10 +262,17 @@ __attribute__((used)) float hook_snap(float *p)
         r *= 0.5f;
     while (r < 0.7071068f)
         r *= 2.0f;
-    if (r > 1.3740f && g->ratio > 0 && g->ratio < 1.0f) /* right at the halfway point: stay on the side it was on */
-        r *= 0.5f;
-    else if (r < 0.7278f && g->ratio > 1.0f)
-        r *= 2.0f;
+    if (gen == g->used && g->f.t - g->heard < PHRASE) {
+        float k = r; /* the octave of it nearest the last ratio: this follows the voice, octaves and all */
+        if (g->ratio > 1.4142135f * k)
+            k *= 2.0f;
+        else if (g->ratio < 0.7071068f * k)
+            k *= 0.5f;
+        if (k < 1.682f && k > 0.5946f)
+            r = k;
+    }
+    g->used = gen;
+    g->heard = g->f.t;
     g->ratio = r;
     return r;
 }
@@ -817,6 +830,7 @@ static void channel_message(const u8 *p)
     if ((p[1] & 15) != g->channel)
         return;
     if (kind == 8 || kind == 9) {
+        u32 was = n ? g->held[n - 1] : 128; /* the note that was sounding */
         for (u32 i = 0; i < n; i++) /* take the note out if it is there */
             if (g->held[i] != a)
                 g->held[j++] = g->held[i];
@@ -831,8 +845,11 @@ static void channel_message(const u8 *p)
         if (n && !j)
             g->age = 0;
         g->count = j;
-        if (j)
+        if (j) {
             retune();
+            if (g->held[j - 1] != was)
+                g->gen++; /* another note: its octave is chosen afresh */
+        }
     } else if (kind == 14) {
         g->bend = (int)(a | b << 7) - 8192;
         if (n)
@@ -1053,7 +1070,7 @@ __attribute__((noinline)) static void command(void)
             set_channel(m[5]);
         put(g->channel);
     } else if (op == 0) {
-        put(4); /* this patch */
+        put(5); /* this patch */
         put(1); /* for stock V1.2.0 */
         put(2);
         put(0);

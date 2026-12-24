@@ -57,7 +57,7 @@ export function Guide({ m }: { m: Model }) {
       ) : (
         <>
           <h2>The voice sings the notes you play <Tag of="guide" /></h2>
-          <p>Play a note and the voice is pulled to it, in the singer's own octave, however far off it was. Hard and instant: the robot-voice sound of the late nineties.</p>
+          <p>Play a note and the voice is pulled to it, in the singer's own octave, however far off it was. The octave is picked as a note starts and kept through vibrato. Hard and instant: the robot-voice sound of the late nineties.</p>
           {on ? (
             <div class="row"><span class="ok">Guide is on: KeyLearn and Chromatic are both set.</span><button disabled={!m.controllable} onClick={() => m.guide(false)}>Back to the key</button></div>
           ) : (

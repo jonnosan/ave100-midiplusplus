@@ -11,7 +11,7 @@ Build, with clang (LLVM) on the PATH and your own `AVE_100.mr`:
 
 The first puts our code into a copy of the image inside the file (keep `built.bin` to yourself: it is mostly Audota's).
 The second writes `web/public/install/usbmidi-chord-patch.js`, which holds only the bytes that differ. With the clang
-used here (clang version 23.1.7) the result is byte for byte what has been installed on a unit: SHA-256 `38c6b40f…`. Another
+used here (clang version 23.1.7) the result is byte for byte what has been installed on a unit: SHA-256 `2e8fc9c3…`. Another
 compiler version gives other bytes; then the installer refuses them until `CHORD_SHA256` in `loader.js` is changed, and
 the new build has been on no unit.
 
