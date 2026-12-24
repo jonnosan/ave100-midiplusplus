@@ -16,8 +16,7 @@ requires_stock: "1.2.0"
 status: active
 description: >-
   Additions to the maker's firmware V1.2.0. The installer changes the owner's own copy of the maker's update file in
-  the browser; no firmware is distributed. Tried on one unit. Returning from this firmware to stock and recovering from
-  a broken install have not been tried.
+  the browser; no firmware is distributed. Tried on one unit. Returning to stock and recovering from a cut-off install have worked.
 install_notes: >-
   Needs Chrome or Edge and the update file from the maker's V1.2.0 updater. Enter update mode by holding Anti-Feedback
   and Recorder at power-on, then use the installer at https://ave100.jamtronix.com/install/.

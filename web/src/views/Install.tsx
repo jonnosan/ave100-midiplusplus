@@ -6,7 +6,7 @@ export function Install() {
   return (
     <div class="install">
       <h1>Putting our firmware on <Tag of="install" /></h1>
-      <p class="notice"><b>UNTESTED ON A UNIT through this page.</b> At your own risk. The same installer, run from a copy on one computer, put this firmware on one unit. <b>Update mode, the way back, has not been checked with this build</b> (it was with the builds before it).</p>
+      <p class="notice"><b>Tried on one unit.</b> At your own risk. Installing from this page, going back to Audota's firmware and update mode have worked on that unit. So has recovery after switching off part-way through an install.</p>
       <ol class="steps">
         <li>
           <h3>Is this for me?</h3>
@@ -17,7 +17,7 @@ export function Install() {
           <h3>What can go wrong</h3>
           <ul>
             <li>Once the install starts, the old firmware is probably gone. If it is cut short, the unit may not start.</li>
-            <li>Update mode is in a part the install does not write, and it looks at the buttons before the firmware starts (read from its code). So a bad install should be repairable. <b>That has never been tried with broken firmware.</b></li>
+            <li>Update mode is in a part the install does not write, and it looks at the buttons before the firmware starts (read from its code). Tried once: the unit was switched off part-way through writing, showed no lights, then took a new install from update mode.</li>
             <li>If update mode does not come up, we know of no way back short of opening the unit with special tools, and that is untried too.</li>
             <li>Don't hold <b>C + B</b> at power-on: that is a hidden test that overwrites the settings of the two pads.</li>
           </ul>
@@ -65,7 +65,7 @@ export function Install() {
         </li>
       </ol>
       <h2>Going back to Audota's firmware <Tag of="back" /></h2>
-      <p>Enter update mode the same way, open the installer, and choose <b>Audota's file as it is</b>. Afterwards the unit is a sound card only and D + A does nothing. <b>Going from our firmware back to Audota's has not yet been done on any unit.</b> Audota's own updater, from the same download, should work too: also untried from our firmware.</p>
+      <p>Enter update mode the same way, open the installer, and choose <b>Audota's file as it is</b>. Afterwards the unit is a sound card only and D + A does nothing. This has been done on one unit. Audota's own updater, from the same download, should work too: untried from our firmware.</p>
     </div>
   );
 }

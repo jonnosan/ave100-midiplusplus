@@ -163,7 +163,7 @@ function App() {
           </div>
         </main>
       </div>
-      <footer>An independent project, not made or endorsed by Audota. The firmware has been tried on one unit; this page on none.</footer>
+      <footer>An independent project, not made or endorsed by Audota. The firmware and this page have been tried on one unit.</footer>
     </>
   );
 }

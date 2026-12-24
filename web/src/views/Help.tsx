@@ -60,7 +60,7 @@ export function Help({ go }: { go: (t: "play" | "install" | "log") => void }) {
         <li>The key, the Anti-Feedback level and the pads are saved in the unit by its own firmware when changed; automating them keeps saving.</li>
         <li>The voice is read a little late, so when a singer changes note there is a short moment at the wrong pitch.</li>
         <li>On the demo unit: no microphone, no AUX input, no loop to hear, no MIDI clock, and the sound is an imitation.</li>
-        <li><span class="tag">untested</span> marks what nobody has tried on a real unit through this page. For now that is everything. The firmware itself has been tried on one unit, mostly with test tones, not yet with a singer.</li>
+        <li><span class="tag">untested</span> marks what nobody has tried on a real unit through this page. At present nothing is marked. Everything has been tried on one unit only.</li>
       </ul>
       <h2>Nothing happens?</h2>
       <ul>

@@ -67,7 +67,7 @@ function failed(e) {
           "install was cut short: go on to step 3.\n"
         : "stop here.\n") +
     "3. If not, switch it off, hold Anti-Feedback + Recorder and switch it on. If both lights flash, reload this " +
-    "page, choose Audota's file as it is, and install again. That has not been tried after a failed install.\n" +
+    "page, choose Audota's file as it is, and install again. That has worked once, on one unit.\n" +
     "4. If they do not flash, stop. Keep the unit as it is and write down the message above.";
 }
 

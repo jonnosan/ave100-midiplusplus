@@ -5,9 +5,9 @@ Alternative firmware for the **Audota AVE-100** vocal processor, and its front p
 
 It is Audota's firmware V1.2.0 with things added. An independent project, not made, supported or endorsed by Audota.
 
-> **Tried on one unit.** It was installed and measured on one AVE-100, mostly with test tones. Not yet tried: a real
-> singer, processor load with three chord voices, update mode with this build, going back from this firmware to the original, repairing a broken
-> install, and the installer from its public address. Installing can leave a unit unusable. At your own risk.
+> **Tried on one unit.** Installing from the public page, going back to the original firmware, recovery after an
+> install cut off part-way, and the panel have worked on one AVE-100. Processor load with three chord voices has not
+> been measured. Installing can leave a unit unusable. At your own risk.
 
 ## What it adds
 
@@ -39,9 +39,9 @@ Never hold **C + B** at power-on: it is a hidden test that overwrites the pads' 
 ## Going back to the original firmware
 
 Enter update mode as above, open the installer and choose **Audota's file as it is**. Audota's own updater should also
-work. Neither has been done from this firmware yet. If an install is cut short, update mode should still come up,
-because it is in a part the install does not write and it reads the buttons first; that is read from the code and has
-not been tried.
+work. The first has been done on one unit; Audota's updater has not been tried from this firmware. If an install is
+cut short, the unit may show no lights: enter update mode and install again. Tried once, by switching off part-way
+through writing. Update mode is in a part the install does not write, and it reads the buttons first.
 
 ## MIDI chart
 
