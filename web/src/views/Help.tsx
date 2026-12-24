@@ -44,7 +44,7 @@ export function Help({ go }: { go: (t: "play" | "install" | "log") => void }) {
         <li><b>MIDI clock:</b> the Recorder can start and end on bar lines, and the echo can take its time from the tempo. Both are off at every power-on.</li>
       </ul>
       <h3>MIDI chart</h3>
-      <p>Channel 8 as it comes. SysEx <code>F0 7D 41 56 05 cc F7</code> sets the channel (cc 0 to 15) and saves it.</p>
+      <p>Channel 8 as it comes. SysEx <code>F0 7D 41 56 05 cc F7</code> sets the channel (cc 0 to 15) and saves it. A D + A change puts it back to 8.</p>
       <table>
         <thead><tr><th>CC</th><th>Control</th><th>Values</th></tr></thead>
         <tbody>{CC_CHART.map(([n, what, v]) => <tr key={n}><td>{n}</td><td>{what}</td><td>{v}</td></tr>)}</tbody>

@@ -60,7 +60,9 @@ function failed(e) {
   return `The install failed: ${e.message}.\n${next}\n` +
     "1. Leave the unit powered and plugged in for 5 minutes: it may still be working.\n" +
     "2. Then switch it off and on without holding anything. If it lights and passes sound, " +
-      ($("what").value === "chord"
+      (!e.allWritten && $("what").value !== "chord"
+        ? "that is not proof it is complete: go on to step 3 and install again.\n"
+        : $("what").value === "chord"
         ? "switch it off and on holding D + A. It should come up as a USB-MIDI port. If it stays a sound card, the " +
           "install was cut short: go on to step 3.\n"
         : "stop here.\n") +

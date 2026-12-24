@@ -6,11 +6,11 @@ export function Install() {
   return (
     <div class="install">
       <h1>Putting our firmware on <Tag of="install" /></h1>
-      <p class="notice"><b>UNTESTED ON A UNIT through this page.</b> At your own risk. The same installer, run from a copy on one computer, put this firmware on one unit.</p>
+      <p class="notice"><b>UNTESTED ON A UNIT through this page.</b> At your own risk. The same installer, run from a copy on one computer, put this firmware on one unit. <b>Update mode, the way back, has not been checked with this build</b> (it was with the builds before it).</p>
       <ol class="steps">
         <li>
           <h3>Is this for me?</h3>
-          <p>For the <b>Audota AVE-100</b> with firmware <b>V1.2.0</b> and no other. You need the unit and its power supply, a computer with Chrome or Edge, a USB cable that carries data, and Audota's own updater file. The sending takes well under a minute of the unit's time.</p>
+          <p>For the <b>Audota AVE-100</b> with firmware <b>V1.2.0</b> and no other. You need the unit and its power supply, a computer with Chrome or Edge, a USB cable that carries data, and Audota's own updater file. It takes a minute or two: erasing alone can take over a minute. Never cut the power while it runs.</p>
           <p><b>What changes:</b> nothing until you hold D + A at power-on. Then the USB socket is a MIDI port instead of a sound card, until you hold D + A again.</p>
         </li>
         <li>

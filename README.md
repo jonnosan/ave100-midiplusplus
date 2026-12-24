@@ -6,7 +6,7 @@ Alternative firmware for the **Audota AVE-100** vocal processor, and its front p
 It is Audota's firmware V1.2.0 with things added. An independent project, not made, supported or endorsed by Audota.
 
 > **Tried on one unit.** It was installed and measured on one AVE-100, mostly with test tones. Not yet tried: a real
-> singer, processor load with three chord voices, going back from this firmware to the original, repairing a broken
+> singer, processor load with three chord voices, update mode with this build, going back from this firmware to the original, repairing a broken
 > install, and the installer from its public address. Installing can leave a unit unusable. At your own risk.
 
 ## What it adds
@@ -16,7 +16,7 @@ It is Audota's firmware V1.2.0 with things added. An independent project, not ma
 - **The voice follows MIDI notes** (Key on KeyLearn, Scale on Chromatic).
 - **Harmony from MIDI chords:** up to three voices from keys held on a second channel.
 - **MIDI clock:** the Recorder can start and end on bar lines; the echo can take its time from the tempo.
-- **A settable MIDI channel,** kept through power-off.
+- **A settable MIDI channel,** kept through power-off. Changing between sound card and MIDI port (D + A) puts it back to 8.
 
 ## Install
 
