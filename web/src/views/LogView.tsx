@@ -1,6 +1,11 @@
 import { useEffect, useReducer, useState } from "preact/hooks";
 import { hex } from "../../../kit/core/log.js";
 import { type Model, VERSION } from "../model.js";
+import { reportUrl } from "../report.js";
+
+export const firmwareNow = (m: Model) => (m.linked ? `V1.2.0, our build ${m.build}${m.unit ? " (demo unit)" : ""}` : "no answer");
+/** Opens a new issue with what is connected now in it. */
+export const BugReport = ({ m }: { m: Model }) => <a class="report" href={reportUrl(`AVE-100 MIDI++, ${VERSION}`, firmwareNow(m))} target="_blank" rel="noopener">Report a bug</a>;
 
 const clock = (t: number) => new Date(t).toTimeString().slice(0, 8) + "." + String(t % 1000).padStart(3, "0");
 export function LogView({ m }: { m: Model }) {
@@ -14,7 +19,7 @@ export function LogView({ m }: { m: Model }) {
   }, [m]);
   const all = m.log.entries.filter((e) => polls || !e.poll).slice(-150);
   const copy = async () => {
-    const head = `AVE-100 MIDI++, ${VERSION}\nfirmware: ${m.linked ? `V1.2.0, our build ${m.build}${m.unit ? " (demo unit)" : ""}` : "no answer"}\n${navigator.userAgent}\n\n`;
+    const head = `AVE-100 MIDI++, ${VERSION}\nfirmware: ${firmwareNow(m)}\n${navigator.userAgent}\n\n`;
     const text = head + all.map((e) => `${clock(e.time)} ${e.dir === "out" ? "to unit  " : "from unit"} ${hex(e)}  ${e.text}`).join("\n");
     try {
       await navigator.clipboard.writeText(text);
@@ -31,6 +36,7 @@ export function LogView({ m }: { m: Model }) {
         <label class="check"><input id="polls" type="checkbox" checked={polls} onChange={(e) => setPolls((m.log.all = e.currentTarget.checked))} /> Show the regular reading too</label>
         <button onClick={() => m.log.clear()}>Clear</button>
         <button onClick={() => void copy()}>Copy</button>
+        <BugReport m={m} />
         <span class="muted" role="status">{copied}</span>
       </div>
       <p class="muted">Regular reading of lights and positions: <b>{m.log.pollCount.toLocaleString("en")}</b> messages{polls ? ", listed from now on" : ", counted but not listed"}.</p>

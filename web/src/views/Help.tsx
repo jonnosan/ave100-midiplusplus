@@ -1,4 +1,5 @@
-import { VERSION } from "../model.js";
+import { type Model, VERSION } from "../model.js";
+import { BugReport } from "./LogView.js";
 const A = ({ href, children }: { href: string; children: string }) => <a href={href} target="_blank" rel="noopener">{children}</a>;
 export const REPO = "https://github.com/jonnosan/ave100-midiplusplus";
 
@@ -18,7 +19,7 @@ export const CC_CHART: [string, string, string][] = [
   ["120, 123", "all notes off", "any"],
 ];
 
-export function Help({ go }: { go: (t: "play" | "install" | "log") => void }) {
+export function Help({ go, m }: { m: Model; go: (t: "play" | "install" | "log") => void }) {
   return (
     <div class="help">
       <h2>Start</h2>
@@ -69,24 +70,25 @@ export function Help({ go }: { go: (t: "play" | "install" | "log") => void }) {
         <li>No sound from the demo: press "Let the demo singer sing" and look at Volume at the top.</li>
         <li>The guide does nothing: it needs KeyLearn and Chromatic, both, and the PITCH pad on.</li>
         <li>Chords do nothing: PITCH on, Harmony up, doubling not on unison, and the chord channel is the unit's channel plus one.</li>
-        <li>To report a problem, copy the <a href="#log" onClick={(e) => (e.preventDefault(), go("log"))}>MIDI log</a>.</li>
+        <li>Still stuck, or something is wrong? <BugReport m={m} /> on GitHub (it needs a free account there). The form opens with this page's version, the firmware and your browser filled in; please add the <a href="#log" onClick={(e) => (e.preventDefault(), go("log"))}>MIDI log</a>.</li>
       </ul>
       <h2>More</h2>
       <ul>
-        <li><A href={REPO}>Source, install guide and licence</A></li>
+        <li><A href={`${REPO}/tree/main/firmware`}>The source code of the firmware</A></li>
+        <li><A href={REPO}>Source of this page, install guide and licence</A></li>
         <li><A href="https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/ave-100">Technical notes on the AVE-100</A></li>
         <li><A href="https://en.audota.com/downloads">Audota's manual and updater</A></li>
       </ul>
       <h2>Credits</h2>
       <ul>
-        <li>Page and firmware changes by Jonno. MIT licence.</li>
+        <li>Page and firmware changes by Jonno Downes. MIT licence.</li>
         <li><A href="https://preactjs.com">Preact</A> (MIT licence) draws the page.</li>
         <li><A href="https://github.com/maarthome/mooer-ge100pro">maarthome/mooer-ge100pro</A>, for how Mooer's USB update messages work.</li>
         <li>Studied with <A href="https://github.com/NationalSecurityAgency/ghidra">Ghidra</A> and tried out in <A href="https://www.unicorn-engine.org">Unicorn</A>.</li>
       </ul>
       <p>An independent project, not made, supported or endorsed by Audota or Mooer. AVE-100 and Audota are names of their owners, used only to say what this works with.</p>
       <h2>Privacy</h2>
-      <p>The page sends nothing anywhere. It keeps one thing in your browser: the names of the two MIDI ports you chose. A firmware or settings file you choose is read in your browser only.</p>
+      <p>The page sends nothing anywhere (Report a bug opens GitHub, where you see what you send). It keeps one thing in your browser: the names of the two MIDI ports you chose. A firmware or settings file you choose is read in your browser only.</p>
     </div>
   );
 }

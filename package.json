@@ -4,7 +4,7 @@
   "private": true,
   "description": "AVE-100 MIDI++: firmware and browser panel for the Audota AVE-100.",
   "license": "MIT",
-  "author": "Jonno",
+  "author": "Jonno Downes",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -15,7 +15,7 @@ import sys
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parents[1] / "web" / "public" / "install"
-CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" if sys.platform == "darwin" else r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 TSHARK = r"C:\Program Files\Wireshark\tshark.exe"
 
 CASES = r"""

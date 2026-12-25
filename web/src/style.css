@@ -110,3 +110,4 @@ a.button { display: inline-block; padding: .5rem 1rem; border: 1px solid current
 .help table { border-collapse: collapse; }
 .help td, .help th { border-bottom: 1px solid var(--grid2); padding: .2rem .6rem .2rem 0; text-align: left; vertical-align: top; }
 label.pick { display: inline-flex; gap: .5rem; align-items: center; margin-right: 1rem; }
+a.report { font-weight: 600; }

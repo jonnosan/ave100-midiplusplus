@@ -6,9 +6,9 @@ import { FULL, NOTES, panel } from "./device.js";
 import { Model, byId, useModel } from "./model.js";
 import { Tag } from "./status.js";
 import { Guide } from "./views/Guide.js";
-import { Help } from "./views/Help.js";
+import { Help, REPO } from "./views/Help.js";
 import { Install } from "./views/Install.js";
-import { LogView } from "./views/LogView.js";
+import { BugReport, LogView } from "./views/LogView.js";
 import { Play } from "./views/Play.js";
 
 const TABS = { play: "Play", guide: "Notes & chords", install: "Install", help: "Help", log: "MIDI log" } as const;
@@ -155,7 +155,7 @@ function App() {
           </nav>
           <div class="view" role="tabpanel" aria-labelledby={`tab-${tab}`}>
             {tab === "install" ? <Install />
-              : tab === "help" ? <Help go={go} />
+              : tab === "help" ? <Help go={go} m={m} />
               : tab === "log" ? <LogView m={m} />
               : !m.session ? <Start go={go} />
               : needs && !m.linked && !asking ? <Silent go={go} />
@@ -163,7 +163,9 @@ function App() {
           </div>
         </main>
       </div>
-      <footer>An independent project, not made or endorsed by Audota. The firmware and this page have been tried on one unit.</footer>
+      <footer>
+        <p><BugReport m={m} /> · Source code: <a href={`${REPO}/tree/main/firmware`} target="_blank" rel="noopener">the firmware</a>, <a href={REPO} target="_blank" rel="noopener">this page</a></p>
+        An independent project, not made or endorsed by Audota. The firmware and this page have been tried on one unit.</footer>
     </>
   );
 }
