@@ -82,7 +82,7 @@ export class DemoUnit extends Simulator {
       return Uint8Array.from([0xf0, 0x7d, 0x41, 0x56, 0x45, this.channel - 1, 0xf7]);
     }
     return answerMonitor(monitor, m, {
-      info: [4, 1, 2, 0],
+      info: [5, 1, 2, 0],
       memory: (a, n) => (a >= AT.state - 0x1000 && a >= RAM && a + n <= RAM + this.mem.length ? this.mem.subarray(a - RAM, a - RAM + n) : null),
       call: () => null,
     });

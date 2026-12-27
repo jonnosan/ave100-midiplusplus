@@ -96,7 +96,7 @@ function Silent({ go }: { go: (t: Tab) => void }) {
     return (
       <section>
         <h1>A firmware build this page does not know</h1>
-        <p>The unit answers as build {m.build}. This page knows builds 1 to 4 and won't guess what another one has. Reload to get the newest page.</p>
+        <p>The unit answers as build {m.build}. This page knows builds 1 to 5 and won't guess what another one has. Reload to get the newest page.</p>
       </section>
     );
   return (

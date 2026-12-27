@@ -60,7 +60,7 @@ describe("builds", () => {
     expect(featuresOf(2)).toMatchObject({ cc: true, clock: false });
     expect(featuresOf(3)).toMatchObject({ clock: true, chords: false });
     expect(featuresOf(4)?.chords).toBe(true);
-    expect(featuresOf(5)).toBeNull();
+    expect(featuresOf(6)).toBeNull();
   });
   it("takes a ping answer from our V1.2.0 patch only", () => {
     const reply = (...info: number[]) => ping.match(monitor.encodeReply({ op: "ping", info }));
