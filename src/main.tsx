@@ -88,7 +88,7 @@ function App() {
           demo={{ id: "demo", title: "Demo unit", text: "No hardware needed. A simulated AVE-100 with a singer of its own.", children: m.mode === "demo" ? inUse : <button class={on ? "" : "main"} id="demo" onClick={demo}>{on ? "Start the demo unit instead" : "Start the demo unit"}</button> }}
           cards={[{ id: "mine", title: "My AVE-100 has this firmware", text: <>On a USB cable, switched over to MIDI: hold D + A at power-on. <Tag of="connect" /></>, children: m.mode === "unit" ? inUse : <button class="main" id="mine" disabled={!!noMidi()} onClick={mine}>{on ? "Connect it instead of the demo" : "Connect my AVE-100"}</button> },
             { id: "stock", title: "My unit still has its original firmware", text: "What you need, what can go wrong, every step, and how to go back.", children: <button id="stock" onClick={firmware}>Show me</button> }]} />
-        : tab === "firmware" ? <Firmware m={m} f={f} demo={demo} connect={mine} />
+        : tab === "firmware" ? <Firmware m={m} f={f} demo={() => void m.demo()} connect={() => void m.connect()} />
         : tab === "log" ? <LogView log={m.log} what="lights and positions" about={() => `${pageNow}; ${firmwareNow(m)}`} report={() => reportOf(m)} />
         : tab === "help" ? <Help m={m} go={go} />
         : !on ? <><h1>{tab === "play" ? "Play" : "Notes and chords"}</h1><p>This part needs a unit, or the demo unit.</p><div class="row"><button class="main" id="play-demo" onClick={demo}>Start the demo unit</button><button onClick={mine}>Connect my AVE-100</button></div></>

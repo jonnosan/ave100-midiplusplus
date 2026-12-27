@@ -8,7 +8,7 @@ import { Session } from "jtx-panel-kit/core/session";
 import { Topics } from "jtx-panel-kit/core/topics";
 import type { Action, Control } from "jtx-panel-kit/view/types";
 import {
-  CC, DEFAULT_CHANNEL, RECORDER, act, allOff, channelJob, chordChannel, control, controlChange, describer, featuresOf, note,
+  CC, DEFAULT_CHANNEL, LETTERS, RECORDER, act, allOff, channelJob, chordChannel, control, controlChange, describer, featuresOf, note,
   parseSettings, percent, ping, read, readLights, readState, settingsOf, type Features, type PanelState,
 } from "./device.js";
 import { Singer } from "./sound.js";
@@ -173,11 +173,14 @@ export class Model {
     const s = this.session;
     if (!s || !this.controllable) return;
     if (a.do === "set") this.hands.set(id, { v: a.value, settled: Infinity });
-    const mine = this.hands.get(id);
+    // while KeyLearn has the key, a key button starts it listening and chooses nothing
+    const key = a.do === "press" && this.value(control("mode")) !== 1 ? LETTERS.indexOf(id.replace(/^key/, "") || "-") : -1, as = key < 0 ? id : "key";
+    if (key >= 0) this.hands.set(as, { v: key, settled: Infinity });
+    const mine = this.hands.get(as);
     act(s, id, a, this.bytes, this.channel)
       .then(() => mine && (mine.settled = this.readings))
       .catch(() => {
-        this.hands.delete(id);
+        this.hands.delete(as);
         this.notice("That change was not sent: the unit is not ready.");
       });
     this.tell();
@@ -220,6 +223,9 @@ export class Model {
     const s = settingsOf(this.bytes);
     // what a hand has just set counts, though the unit hasn't been read since
     for (const kind of [s.knobs, s.switches]) for (const id of Object.keys(kind)) if (this.hands.has(id)) kind[id] = this.value(control(id));
+    const key = this.hands.get("key");
+    if (s.switches.mode === 1) delete s.key;
+    else if (key || !s.key) s.key = LETTERS[key?.v ?? 6 - (this.bytes[3] ?? 6)] ?? "C";
     return JSON.stringify(s, null, 1);
   }
   /** Send a saved panel back, control by control, at the unit's pace. */
@@ -240,6 +246,7 @@ export class Model {
       } else this.act(id, { do: "set", value: v });
       await new Promise((r) => setTimeout(r, 40));
     }
+    if (s.key && s.switches.mode !== 1 && this.controllable && this.session === unit) this.act(`key${s.key}`, { do: "press" }); // last: the mode is right by now
     this.notice(momentary ? "Sent. The pads are momentary, so they were left alone." : "Sent.");
   }
 

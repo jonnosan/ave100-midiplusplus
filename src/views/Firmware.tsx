@@ -73,7 +73,7 @@ export function Firmware({ m, f, demo, connect }: { m: Model; f: Flasher; demo: 
           <li>Connect this page to it.</li>
           <li>Then check the way back once, while nothing is wrong: switch it off, hold Anti-Feedback + Recorder, switch it on. Both lights should flash. Switch it off and on again without holding anything.</li></ol>
           <div class="row"><button id="fw-connect" class="main" onClick={() => (f.demo ? demo() : connect())}>{f.demo ? "Start the demo unit with our firmware on it" : "Connect my AVE-100"}</button></div>
-          {m.mode === (f.demo ? "demo" : "unit") && m.linked && <p id="fw-answer" class="good" role="status">✓ Connected: our build {m.build} is on it.</p>}
+          {m.mode === (f.demo ? "demo" : "unit") && m.linked && <p id="fw-answer" class="good" role="status">✓ Connected: our build {m.build} is on it. The panel is on the Play tab.</p>}
           <p><b>First use:</b> turn your speakers down. Microphone in, PITCH pad on, AUTO TUNE half-way, and sing.</p></>,
   }[at] ?? (() => null);
   return (

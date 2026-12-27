@@ -236,6 +236,32 @@ it("a settings file has what a hand has just set, though the unit wasn't read si
   expect(JSON.parse(m.settingsText())).toMatchObject({ knobs: { tune: 0 }, switches: { scale: 1 } });
   m.stop();
 });
+it("the key is in a settings file, comes back from it, and is left out while KeyLearn has it", async () => {
+  vi.stubGlobal("document", { hidden: false, addEventListener: () => undefined, removeEventListener: () => undefined });
+  const m = new Model(), key = () => JSON.parse(m.settingsText()).key as string | undefined;
+  m.demo();
+  await until(() => m.controllable && m.lights.some((x) => x));
+  expect(key()).toBe("C");
+  m.act("keyG", { do: "press" });
+  expect(key()).toBe("G"); // at once
+  await until(() => m.state.root === 7);
+  await new Promise((r) => setTimeout(r, 300));
+  const file = m.settingsText();
+  expect(JSON.parse(file).key).toBe("G");
+  m.act("keyD", { do: "press" });
+  await until(() => m.state.root === 2);
+  await m.loadSettings(file);
+  await until(() => m.state.root === 7);
+  m.act("mode", { do: "set", value: 1 });
+  expect(key()).toBeUndefined();
+  await until(() => m.state.learned);
+  const { key: _, ...before } = JSON.parse(file); // a file of before
+  await m.loadSettings(JSON.stringify(before));
+  expect(m.message).toContain("Sent");
+  await m.loadSettings(JSON.stringify({ ...before, key: "H" }));
+  expect(m.message).toContain("not a settings file");
+  m.stop();
+}, 20_000);
 it("the page knows the build of the firmware that it installs, and the demo unit answers as that one", () => {
   const source = readFileSync(new URL("../firmware/usbmidi.c", import.meta.url), "utf8"), n = Number(/put\((\d+)\); \/\* this patch \*\//.exec(source)?.[1]);
   expect(n).toBeGreaterThan(0);

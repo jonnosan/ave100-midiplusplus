@@ -159,7 +159,7 @@ function Files({ m }: { m: Model }) {
           if (f) void f.text().then((t) => m.loadSettings(t));
         }} /></label>
       </div>
-      <p class="muted">Knobs, switches and latching pads. Loading moves them on the unit; a real knob takes over again when turned.</p>
+      <p class="muted">Knobs, switches, the key and latching pads. Loading moves them on the unit; a real knob takes over again when turned.</p>
     </>
   );
 }

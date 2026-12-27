@@ -130,7 +130,9 @@ export const percent = (v: number) => (v === 0 ? "off" : `${Math.round((v / FULL
 export const ECHO_TIMES = ["the unit's own (397 ms)", "a quarter note", "a dotted eighth", "an eighth", "an eighth triplet", "a sixteenth"];
 
 // ---- the panel's settings as a file
-export interface Settings { device: "AVE-100"; knobs: Record<string, number>; switches: Record<string, number>; pads: Record<string, number> }
+export interface Settings { device: "AVE-100"; knobs: Record<string, number>; switches: Record<string, number>; pads: Record<string, number>; /** "C" to "B"; not in files of before 27 Dec 2026, and not while KeyLearn has the key */ key?: string }
+/** the key buttons, in the order of CC 26 */
+export const LETTERS = "CDEFGAB";
 export function settingsOf(state: Uint8Array): Settings {
   const s: Settings = { device: "AVE-100", knobs: {}, switches: {}, pads: {} };
   for (const c of panel.controls) {
@@ -138,6 +140,7 @@ export function settingsOf(state: Uint8Array): Settings {
     if (c.kind === "switch") s.switches[c.id] = state[c.state] ?? 0;
     if (c.kind === "pad") s.pads[c.id] = state[c.state] ?? 0;
   }
+  if (state[4] !== 1) s.key = LETTERS[6 - (state[3] ?? 6)] ?? "C";
   return s;
 }
 /** Text from a file to settings; anything that does not fit this panel is refused whole. */
@@ -153,7 +156,8 @@ export function parseSettings(text: string): Settings {
     typeof o === "object" && o !== null &&
     Object.entries(o).every(([id, v]) => panel.controls.some((c) => c.id === id && c.kind === kind && Number.isInteger(v) && ok(c, v as number)));
   if (s?.device !== "AVE-100" || !fits(s.knobs, "knob", (_, v) => v >= 0 && v <= FULL) ||
-      !fits(s.switches, "switch", (c, v) => (c as Switch).positions.some((p) => p.value === v)) || !fits(s.pads, "pad", (_, v) => v === 0 || v === 1))
+      !fits(s.switches, "switch", (c, v) => (c as Switch).positions.some((p) => p.value === v)) || !fits(s.pads, "pad", (_, v) => v === 0 || v === 1) ||
+      (s.key !== undefined && !(typeof s.key === "string" && s.key.length === 1 && LETTERS.includes(s.key))))
     throw refuse();
   return s;
 }

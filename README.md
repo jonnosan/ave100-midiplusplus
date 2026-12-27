@@ -93,17 +93,17 @@ Publishing is by GitHub Pages from `main` (`.github/workflows/pages.yml`); a bra
 
 | Part | On a real unit | How |
 |---|---|---|
-| Connecting | no | New here: one tab at a time, and taking the unit over. The page before it, 24 Dec 2026: connecting worked |
-| The panel, both ways | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
+| Connecting, a second tab, the lead pulled | yes | On our AVE-100 through this page from its public address, 27 Dec 2026: found by itself, build 5; taking the unit over; unplugged and back |
+| The panel, both ways | yes | On our AVE-100 through this page from its public address, 27 Dec 2026: knobs, keys, pads, KeyLearn's flashing |
 | Pitch, echo, reverb, Recorder, Anti-Feedback | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
-| The voice follows notes | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
+| The voice follows notes | yes | On our AVE-100 through this page from its public address, 27 Dec 2026: a steady tone came out as the eight notes sent, measured |
 | Harmony from chords | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
 | Following MIDI clock | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
-| Setting the MIDI channel | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
-| Settings files | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
-| Putting our firmware on | no | On our AVE-100 through the page before this one, 24 Dec 2026. This one's installer is new: it sends the same bytes, on a pretend unit |
-| Going back to Audota's firmware | no | On our AVE-100 through the page before this one, 24 Dec 2026. This one's installer is new: it sends the same bytes, on a pretend unit |
-| Installing again after one that was cut off | no | On our AVE-100 through the page before this one, 24 Dec 2026. This one's installer is new: it sends the same bytes, on a pretend unit. Tried once, switched off part-way through writing |
+| Setting the MIDI channel | yes | On our AVE-100 through this page from its public address, 27 Dec 2026: 5, then 8 again, read back after a new connection |
+| Settings files | yes | On our AVE-100 through this page from its public address, 27 Dec 2026: five controls changed and put back. The key is in the file only since then: on the demo unit |
+| Putting our firmware on | yes | On our AVE-100 through this page from its public address, 27 Dec 2026: over Audota's, 927 blocks, about 5 seconds; it then answered as build 5 |
+| Going back to Audota's firmware | yes | On our AVE-100 through this page from its public address, 27 Dec 2026: 911 blocks, about 5 seconds; a sound card again |
+| Installing again after one that was cut off | no | Tried once with the page before this one, 24 Dec 2026: switched off part-way through writing. This one: on a pretend unit |
 | Firefox | no | Not tried |
 
 MIT licence; [third-party notices](THIRD-PARTY.md).
