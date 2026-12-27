@@ -207,6 +207,21 @@ def silent(context, url):
     check("taken" in a.locator("#message").inner_text(), "and the first one says that it has gone")
 
 
+def writing(context, url):
+    """Another tab is sending firmware to a real unit: this one doesn't connect, and says nothing that ends in the power being cut."""
+    other, page = context.new_page(), context.new_page()
+    other.goto(url)
+    other.evaluate("void navigator.locks.request('ave100:send', () => new Promise(() => {}))")
+    page.goto(url)
+    page.wait_for_selector("#other-tab")
+    check(page.locator("#hdr-mine").is_disabled() and page.locator("#mine").is_disabled(), "while another tab writes, nothing here connects")
+    page.click("#tab-firmware")
+    check(page.locator("#wait").count() == 1 and page.locator("#fw-demo").count() == 0, "and the steps wait, those for practising too")
+    other.close()
+    page.wait_for_selector("#fw-demo", timeout=5000)
+    check(page.locator("#other-tab").count() == 0 and page.locator("#hdr-mine").is_enabled(), "they come back when it has ended")
+
+
 def main():
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT / "dist"))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -219,6 +234,7 @@ def main():
             page.on("pageerror", lambda e: errors.append(str(e)))
             walk(page, url, w)
         silent(browser.new_context(), url)
+        writing(browser.new_context(), url)
         browser.close()
     check(not errors, f"no errors in the console {errors[:4]}")
     print("browser: FAILED" if fails else "browser: ok")

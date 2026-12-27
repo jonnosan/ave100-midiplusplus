@@ -12,7 +12,7 @@ export function Firmware({ m, f, demo, connect }: { m: Model; f: Flasher; demo: 
   useModel(m);
   const w = f.walk, at = w.at, job = f.job, on = f.way === "on";
   // the notice above says why; nothing here may lead to a unit being switched off meanwhile
-  if (!f.demo && job.elsewhere) return <><h1>Firmware</h1><p id="wait">The steps come back when that tab has finished.</p></>;
+  if (job.elsewhere) return <><h1>Firmware</h1><p id="wait">The steps come back when that tab has finished.</p></>;
   const tick = (id: string, text: string) => <label class="check"><input id={id} type="checkbox" checked={w.ticked(id)} disabled={f.busy} onChange={(e) => w.tick(id, e.currentTarget.checked)} /> {text}</label>;
   const way = (id: Way, title: string, text: string) => <label class="opt"><input type="radio" name="way" id={`way-${id}`} checked={f.way === id} disabled={f.busy} onChange={() => f.begin(id)} /> <b>{title}</b> <Tag of={id === "on" ? "install" : "back"} /><span>{text}</span></label>;
   // what answers at the end must be the unit that was written; a job on it isn't cut off
