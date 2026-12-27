@@ -106,4 +106,4 @@ Publishing is by GitHub Pages from `main` (`.github/workflows/pages.yml`); a bra
 | Installing again after one that was cut off | no | Tried once with the page before this one, 24 Dec 2026: switched off part-way through writing. This one: on a pretend unit |
 | Firefox | no | Not tried |
 
-MIT licence; [third-party notices](THIRD-PARTY.md).
+MIT licence; [third-party notices](THIRD-PARTY.md). The licence covers this project's own code and drawings. It gives no rights in Audota's firmware, which is not part of this repository.
