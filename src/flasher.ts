@@ -1,7 +1,7 @@
 /** The firmware steps: what is chosen and found, and the job that writes. Views only draw it. What is sent is firmware/loader.ts. */
 import { keep, kept } from "jtx-panel-kit/core/store";
 import { sha256 } from "jtx-panel-kit/files/bytes";
-import { SendJob } from "jtx-panel-kit/install/job";
+import { BUSY_TAB, SendJob, type SendState } from "jtx-panel-kit/install/job";
 import { Walk } from "jtx-panel-kit/install/walk";
 import { type HidLike, hidOf, type HidWire, openHid, WireError } from "jtx-panel-kit/install/wire";
 import { BLOCK, greet, HEADER, HID, install, isStock, Loader, OUR_BLOCKS, ours, RECIPE, STOCK_BLOCKS } from "./firmware/loader.js";
@@ -42,6 +42,9 @@ export class Flasher {
   accident = false;
   walk = this.steps();
   readonly job: SendJob;
+  /** An install broke off, and the unit hasn't been seen to go since: its update mode may hold half a message, so it must be switched off first. */
+  mustGo = false;
+  private went = false;
   private unit: Loader | null = null;
   private readonly ears = new Set<() => void>();
 
@@ -52,6 +55,12 @@ export class Flasher {
     // the start erases, so the first block's place in the job is already too late to be told
     this.job = new SendJob({ name: "ave100", get blocks() { return self.blocks; }, firstWritten: 0, tell: () => this.tell() });
     if (this.demo) this.job.use(false);
+    hid()?.addEventListener("disconnect", (e) => {
+      const d = e.device as { vendorId?: number; productId?: number };
+      if (d.vendorId !== HID.vendorId || d.productId !== HID.productId) return;
+      this.went = true;
+      if (this.mustGo) { this.mustGo = false; this.said = null; this.tell(); }
+    });
   }
   on(fn: () => void) { this.ears.add(fn); return () => void this.ears.delete(fn); }
   tell() { for (const e of [...this.ears]) e(); }
@@ -117,6 +126,7 @@ export class Flasher {
   async find() {
     const f = this.files;
     if (this.busy || !f) return;
+    if (!this.demo && this.mustGo) { this.said = { text: "Switch the unit off first: after an install that broke off, the page waits until it has seen it go. If it is off already, load this page again.", bad: true }; return this.tell(); }
     this.forget(); this.job.reset(); this.said = null; this.waiting = true; this.tell();
     let unit: Loader | null = null;
     try {
@@ -129,8 +139,10 @@ export class Flasher {
       if (!wire) this.said = { text: "No unit was chosen. If the list was empty, the unit isn't in update mode yet.", bad: true };
       else {
         unit = this.unit = new Loader(wire);
-        const not = await greet(unit);
-        if (not) { this.forget(); this.said = { text: `${not} Nothing was changed. ${AGAIN}`, bad: true }; }
+        // in another tab an install may have begun while the browser's list was open: then not a word goes out from here
+        const there = unit, asked = await this.job.alone(() => greet(there)), not = asked ? asked.said : BUSY_TAB;
+        if (not && !asked) { this.forget(); this.said = { text: not, bad: true }; }
+        else if (not) { this.forget(); this.said = { text: `${not} Nothing was changed. ${AGAIN}`, bad: true }; }
         else this.found = true;
       }
     } catch (e) {
@@ -149,11 +161,13 @@ export class Flasher {
   async send() {
     const f = this.files, unit = this.unit, { way, demo } = this;
     if (this.busy || !f || !unit || !this.found || this.job.state.is !== "none") return;
-    this.said = null;
+    this.said = null; this.went = false;
     await this.job.run(async (watch) => {
       if (!demo) keep(WAY, way); // here it is this tab's: one that was refused must not change it
       return install(unit, way === "on" ? f.ours : f.stock, f.sums[way], watch);
     });
+    const end = this.job.state as SendState;
+    if (!demo && end.is === "failed" && end.written) this.mustGo = !this.went;
     this.forget(); this.accident = false; // also after a failure: the unit needs its power taken away, and is found again
     this.tell();
   }

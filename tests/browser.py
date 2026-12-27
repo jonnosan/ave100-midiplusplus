@@ -70,6 +70,7 @@ def walk(page, url, size):
     page.wait_for_timeout(400)
     shot("1-play")
     was = page.locator("#s-reverb").input_value()
+    page.evaluate("Math.random = () => 0.9")  # its new place is by chance: not where it is already
     page.click("#byhand")
     until(f"document.querySelector('#s-reverb').value !== {was!r}", "a knob turned on the unit is seen")
     page.locator("#s-tune").focus()

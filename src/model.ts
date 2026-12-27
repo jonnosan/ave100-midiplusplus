@@ -217,7 +217,10 @@ export class Model {
   }
 
   settingsText() {
-    return JSON.stringify(settingsOf(this.bytes), null, 1);
+    const s = settingsOf(this.bytes);
+    // what a hand has just set counts, though the unit hasn't been read since
+    for (const kind of [s.knobs, s.switches]) for (const id of Object.keys(kind)) if (this.hands.has(id)) kind[id] = this.value(control(id));
+    return JSON.stringify(s, null, 1);
   }
   /** Send a saved panel back, control by control, at the unit's pace. */
   async loadSettings(text: string) {

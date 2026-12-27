@@ -74,7 +74,7 @@ function App() {
         {m.message && <Notice id="message">{m.message}</Notice>}
         {!f.demo && f.job.elsewhere && <Notice alert id="other-tab"><b>Another tab of this page is writing to an AVE-100.</b> Don't touch its power or its cable, and go on in that tab.</Notice>}
         {f.job.running && tab !== "firmware" && !f.job.elsewhere && <Notice id="busy-flash">Installing. Don't touch the unit's power or cable, and leave this tab open.</Notice>}
-        {!f.demo && f.job.broke && tab !== "firmware" && <Notice alert id="hurt">An install on an AVE-100 broke off on this computer, and hasn't been finished since: the unit may not start until it is. <button class="small" id="mend" onClick={() => { f.finish(); firmware(); }}>Finish it</button> <button class="small" id="mended" onClick={() => void f.job.runs()}>It works as it should</button></Notice>}
+        {!f.demo && f.job.broke && tab !== "firmware" && <Notice alert id="hurt">An install on an AVE-100 broke off on this computer, and hasn't been finished since: it may not start until it is, or start and not be whole. <button class="small" id="mend" onClick={() => { f.finish(); firmware(); }}>Finish it</button> <button class="small" id="mended" onClick={() => void f.job.runs()}>It was installed whole since, some other way</button></Notice>}
         {on && !playing && tab !== "start" && (link.elsewhere || link.silent) && <Notice id="trouble-away">{link.words}. <button class="small" onClick={() => go("play")}>What to do</button></Notice>}
       </>}
       panel={tab === "start" || !on ? null : tab === "play" ? <>

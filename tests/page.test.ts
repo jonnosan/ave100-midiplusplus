@@ -131,6 +131,75 @@ describe("a real unit over HID", () => {
     expect(h.o.sim.log.started).toBe(false);
   });
 });
+describe("two windows, and after an install that broke off", () => {
+  const ready = async (h: ReturnType<typeof fakeHid>) => {
+    const f = new Flasher(() => h.hid, 0), d = new Flasher(() => null, 0);
+    await d.choose(null);
+    f.next(), f.walk.tick("risk", true), f.next(), f.walk.tick("own", true), f.next();
+    f.files = d.files;
+    f.next();
+    return f;
+  };
+  /** the browser's locks, for two windows in one process */
+  const locks = () => {
+    const held = new Set<string>();
+    return {
+      request: async (name: string, _: unknown, fn: (l: unknown) => Promise<unknown>) => {
+        if (held.has(name)) return fn(null);
+        held.add(name);
+        try { return await fn({ name }); } finally { held.delete(name); }
+      },
+      query: async () => ({ held: [...held].map((name) => ({ name, mode: "exclusive" })) }),
+    };
+  };
+  it("a unit picked in the second window while the first one writes to it hears nothing from there", async () => {
+    vi.stubGlobal("navigator", { locks: locks() });
+    const h = fakeHid(), a = await ready(h), b = await ready(h);
+    let pick = () => {};
+    const list = h.hid.requestDevice;
+    await a.find();
+    h.hid.requestDevice = async (o) => { await new Promise<void>((r) => (pick = r)); return list(o); };
+    const finding = b.find(); // its list is open
+    a.next();
+    const sending = a.send();
+    await until(() => a.job.state.is === "running" && a.job.state.confirmed > 100);
+    const asked = () => h.o.sim.log.frames.filter((x) => x === 0).length, before = asked();
+    pick();
+    await finding;
+    expect([b.found, b.said?.text]).toEqual([false, expect.stringContaining("Another tab")]);
+    await sending;
+    expect([a.job.state.is, asked()]).toEqual(["done", before]);
+    expect(await sha256(h.o.sim.flash)).toBe(await sha256(a.files!.ours.subarray(0x280)));
+  }, 30_000);
+  it("the unit must be seen to go before it is looked for again", async () => {
+    const h = fakeHid({ nakAt: 20 }), f = await ready(h);
+    await f.find();
+    f.next();
+    await f.send();
+    expect([f.job.state.is, f.mustGo]).toEqual(["failed", true]);
+    f.again();
+    const asked = h.o.asked;
+    await f.find();
+    expect([f.found, h.o.asked, f.said?.text]).toEqual([false, asked, expect.stringContaining("Switch the unit off first")]);
+    h.leave();
+    h.again();
+    expect(f.mustGo).toBe(false);
+    await f.find();
+    f.next();
+    await f.send();
+    expect(f.job.state.is).toBe("done");
+  }, 30_000);
+  it("one that went by itself has been seen to go", async () => {
+    const h = fakeHid(), f = await ready(h);
+    await f.find();
+    f.next();
+    const sending = f.send();
+    await until(() => f.job.state.is === "running" && f.job.state.confirmed > 50);
+    h.leave();
+    await sending;
+    expect([f.job.state.is, f.mustGo]).toEqual(["failed", false]);
+  }, 30_000);
+});
 describe("connecting", () => {
   it("takes a port that names itself, sends nothing but a ping until it answers, and lets go of notes at the end", async () => {
     vi.stubGlobal("navigator", { requestMIDIAccess: () => null, userAgent: "test" });
@@ -154,6 +223,16 @@ describe("connecting", () => {
     expect([m.mode, m.build, m.linked]).toEqual(["none", 0, false]);
     unit.close();
   }, 15_000);
+});
+it("a settings file has what a hand has just set, though the unit wasn't read since", async () => {
+  vi.stubGlobal("document", { hidden: false, addEventListener: () => undefined, removeEventListener: () => undefined });
+  const m = new Model();
+  m.demo();
+  await until(() => m.controllable);
+  m.act("tune", { do: "set", value: 0 });
+  m.act("scale", { do: "set", value: 1 });
+  expect(JSON.parse(m.settingsText())).toMatchObject({ knobs: { tune: 0 }, switches: { scale: 1 } });
+  m.stop();
 });
 it("the README's table is the page's", () => {
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");

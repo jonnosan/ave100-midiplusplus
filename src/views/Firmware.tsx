@@ -44,6 +44,7 @@ export function Firmware({ m, f, demo, connect }: { m: Model; f: Flasher; demo: 
           <label class={`btn ${f.files ? "" : "main"}`}>Choose AVE_100.mr<input id="maker" class="hide" type="file" accept=".mr" disabled={f.busy} onChange={(e) => { const t = e.currentTarget, x = t.files?.[0]; if (x) void f.choose(x); t.value = ""; }} /></label></>}
       {f.files && <p class="good">✓ The files are ready.</p>}</>,
     find: () => <>
+      {!f.demo && f.mustGo && <p class="unknown" id="must-go"><b>Switch the unit off now.</b> After an install that broke off, the page goes on when it has seen it go.</p>}
       <ol><li>Plug the unit straight into the computer, not through a hub. Close Audota's updater.</li><li>Switch it off with the switch on the back. Hold <b>Anti-Feedback + Recorder</b> and switch it on: both lights flash red.</li>
         <li>{f.demo ? "Press the button here." : "Press the button here and choose a \"Bootloader\" entry in the browser's list. The page only asks the unit who it is."}</li></ol>
       <button id="fw-find" class={f.found ? "" : "main"} disabled={f.busy || !f.files || (!f.demo && !hidHere())} onClick={() => void find()}>{f.demo ? "Find the pretend unit" : f.found ? "Look again" : "Find my AVE-100"}</button>
