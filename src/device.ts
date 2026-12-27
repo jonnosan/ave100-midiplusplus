@@ -31,7 +31,10 @@ const BUILDS: Record<number, Features> = {
   2: { cc: true, channel: true, clock: false, chords: false },
   3: { cc: true, channel: true, clock: true, chords: false },
   4: { cc: true, channel: true, clock: true, chords: true },
+  5: { cc: true, channel: true, clock: true, chords: true }, // the guide keeps its octave through a phrase
 };
+/** The build that the page installs (`put` in firmware/usbmidi.c), and what the demo unit answers as. */
+export const NEWEST = Math.max(...Object.keys(BUILDS).map(Number));
 /** A build this page was not written for gets nothing but its number shown. */
 export const featuresOf = (build: number) => BUILDS[build] ?? null;
 

@@ -1,7 +1,7 @@
 /** The demo unit: a model of an AVE-100 with our firmware, answering the same messages. Its panel rules were read from the
  *  firmware and checked in an emulator; it holds none of Audota's code. It has no MIDI clock and no sound of its own. */
 import { Simulator, answerMonitor } from "jtx-panel-kit/core/simulator";
-import { AT, CC, DEFAULT_CHANNEL, FULL, chordChannel, monitor, u16 } from "./device.js";
+import { AT, CC, NEWEST, DEFAULT_CHANNEL, FULL, chordChannel, monitor, u16 } from "./device.js";
 
 const RAM = 0x20000000;
 const S = AT.state - RAM;
@@ -82,7 +82,7 @@ export class DemoUnit extends Simulator {
       return Uint8Array.from([0xf0, 0x7d, 0x41, 0x56, 0x45, this.channel - 1, 0xf7]);
     }
     return answerMonitor(monitor, m, {
-      info: [4, 1, 2, 0],
+      info: [NEWEST, 1, 2, 0],
       memory: (a, n) => (a >= AT.state - 0x1000 && a >= RAM && a + n <= RAM + this.mem.length ? this.mem.subarray(a - RAM, a - RAM + n) : null),
       call: () => null,
     });

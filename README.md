@@ -70,7 +70,7 @@ Channel 8 as it comes. Chords are on the next channel up (9; from 16 it wraps to
 CC 104 and 105 are off at every power-on and USB connection. Notes on the unit's channel (pitch bend 2 semitones) lead
 the voice when the guide is on; the last note is held for 2 seconds.
 
-SysEx: `F0 7D 41 56 00 F7` answers `F0 7D 41 56 40 04 01 02 00 F7` (build 4 on V1.2.0).
+SysEx: `F0 7D 41 56 00 F7` answers `F0 7D 41 56 40 05 01 02 00 F7` (build 5 on V1.2.0).
 `F0 7D 41 56 05 F7` reads the channel and `F0 7D 41 56 05 cc F7` (cc 0 to 15) saves it; both answer
 `F0 7D 41 56 45 cc F7`. The firmware also has memory read, write and call commands used in development (the page
 only reads the lights and switch positions), so treat the MIDI port as full access to the unit.

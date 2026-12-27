@@ -8,7 +8,7 @@ import { Trouble } from "jtx-panel-kit/app/Trouble";
 import { noMidi } from "jtx-panel-kit/core/link";
 import { LogView } from "jtx-panel-kit/view/LogView";
 import { Panel } from "jtx-panel-kit/view/Panel";
-import { FULL, NOTES, panel } from "./device.js";
+import { FULL, NEWEST, NOTES, panel } from "./device.js";
 import { Flasher } from "./flasher.js";
 import { Model, byId, useModel } from "./model.js";
 import { firmwareNow, pageNow, reportOf, SOURCES, Tag } from "./views/bits.js";
@@ -92,7 +92,7 @@ function App() {
         : tab === "log" ? <LogView log={m.log} what="lights and positions" about={() => `${pageNow}; ${firmwareNow(m)}`} report={() => reportOf(m)} />
         : tab === "help" ? <Help m={m} go={go} />
         : !on ? <><h1>{tab === "play" ? "Play" : "Notes and chords"}</h1><p>This part needs a unit, or the demo unit.</p><div class="row"><button class="main" id="play-demo" onClick={demo}>Start the demo unit</button><button onClick={mine}>Connect my AVE-100</button></div></>
-        : strange ? <section id="strange"><h1>A firmware build this page does not know</h1><p>The unit answers as build {m.build}. This page knows builds 1 to 4 and won't guess what another one has. Load the page again to get the newest one.</p></section>
+        : strange ? <section id="strange"><h1>A firmware build this page does not know</h1><p>The unit answers as build {m.build}. This page knows builds 1 to {NEWEST} and won't guess what another one has. Load the page again to get the newest one.</p></section>
         : link.elsewhere || link.silent ? <Trouble link={link} causes={causes} />
         : !m.linked ? <p>Asking the unit…</p>
         : tab === "guide" ? <Guide m={m} /> : <Play m={m} />}

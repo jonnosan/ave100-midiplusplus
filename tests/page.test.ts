@@ -6,6 +6,8 @@ import type { HidDeviceLike, HidLike } from "jtx-panel-kit/install/wire";
 import { claimRows } from "jtx-panel-kit/core/claims";
 import { readFileSync } from "node:fs";
 import { CLAIMS } from "../src/claims.js";
+import { featuresOf, NEWEST } from "../src/device.js";
+import { RECIPE } from "../src/firmware/loader.js";
 import { Flasher } from "../src/flasher.js";
 import { type Fault, SimLoader } from "../src/firmware/simloader.js";
 import { Model } from "../src/model.js";
@@ -215,7 +217,7 @@ describe("connecting", () => {
     unit.listen((x) => midi.ins.get("b")!.feed([...x]));
     out.send = (d, at) => (send(d, at), unit.send(Uint8Array.from(d)));
     await until(() => m.linked);
-    expect(m.build).toBe(4);
+    expect(m.build).toBe(NEWEST);
     m.note(60, true);
     const before = out.got.length;
     await m.disconnect();
@@ -233,6 +235,11 @@ it("a settings file has what a hand has just set, though the unit wasn't read si
   m.act("scale", { do: "set", value: 1 });
   expect(JSON.parse(m.settingsText())).toMatchObject({ knobs: { tune: 0 }, switches: { scale: 1 } });
   m.stop();
+});
+it("the page knows the build of the firmware that it installs, and the demo unit answers as that one", () => {
+  const source = readFileSync(new URL("../firmware/usbmidi.c", import.meta.url), "utf8"), n = Number(/put\((\d+)\); \/\* this patch \*\//.exec(source)?.[1]);
+  expect(n).toBeGreaterThan(0);
+  expect([featuresOf(n), NEWEST, RECIPE.version]).toEqual([{ cc: true, channel: true, clock: true, chords: true }, n, `build ${n} on V1.2.0`]);
 });
 it("the README's table is the page's", () => {
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");

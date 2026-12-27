@@ -36,7 +36,7 @@ def main():
             else:
                 runs.append((i, bytearray([out[i]])))
     sha = hashlib.sha256(out).hexdigest()
-    recipe = {"version": "build 4 on V1.2.0", "stock": STOCK_SHA, "result": sha, "length": len(out), "fill": 0,
+    recipe = {"version": "build 5 on V1.2.0", "stock": STOCK_SHA, "result": sha, "length": len(out), "fill": 0,
               "edits": [{"at": at, "now": b.hex()} for at, b in runs]}
     to = pathlib.Path(__file__).resolve().parents[1] / "src" / "firmware" / "recipe.json"
     to.write_text(json.dumps(recipe, separators=(",", ":")).replace("},{", "},\n{") + "\n", encoding="utf-8", newline="\n")

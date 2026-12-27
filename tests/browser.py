@@ -65,7 +65,7 @@ def walk(page, url, size):
     # the demo unit
     tab("start")
     page.click("#demo")
-    says("#status", "our build 4", "the demo unit answers")
+    says("#status", "our build 5", "the demo unit answers")
     until("document.querySelectorAll('.panel .control').length > 10", "the panel is drawn")
     page.wait_for_timeout(400)
     shot("1-play")
@@ -147,7 +147,7 @@ def walk(page, url, size):
     page.click("#next")
     shot("6-check")
     page.click("#fw-connect")
-    says("#status", "our build 4", "and it can be connected to")
+    says("#status", "our build 5", "and it can be connected to")
     tab("firmware")
     page.click(".steps > li:first-child .head")
     page.check("#way-off")
