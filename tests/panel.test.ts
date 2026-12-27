@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { tap } from "../kit/core/port.js";
-import { Session } from "../kit/core/session.js";
-import { Log } from "../kit/core/log.js";
-import type { Action } from "../kit/view/types.js";
+import { tap } from "jtx-panel-kit/core/port";
+import { Session } from "jtx-panel-kit/core/session";
+import { Log } from "jtx-panel-kit/core/log";
+import type { Action } from "jtx-panel-kit/view/types";
 import {
   AT, act, ccFor, channelJob, channelMessage, chordChannel, control, controlChange, describer, featuresOf, monitor, note, panel,
   parseSettings, ping, read, readLights, readState, settingsOf,
-} from "../web/src/device.js";
-import { DemoUnit } from "../web/src/unit.js";
-import { harmonyOf, targetOf } from "../web/src/sound.js";
+} from "../src/device.js";
+import { DemoUnit } from "../src/unit.js";
+import { harmonyOf, targetOf } from "../src/sound.js";
 
 function box() {
   const unit = new DemoUnit();

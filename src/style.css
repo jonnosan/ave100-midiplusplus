@@ -1,0 +1,49 @@
+@import "jtx-panel-kit/style/base.css";
+/* What is the AVE-100's own: its mint green, the sliders, the keyboard, the singer's trace, and its drawn front. */
+:root { --accent: #7ce0c8; --onaccent: #0e2b25; --sung: #8b8a86; --grid: #34363c; --grid2: #232529; }
+.hero img { width: 100%; border-radius: 12px; display: block; } .ok { color: var(--accent); font-weight: 600; }
+h2:has(> .toggle) { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.vol { display: flex; align-items: center; gap: 8px; color: var(--mute); }
+.vol input { width: 110px; }
+.reading { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; margin: 12px auto 4px; font-size: 21px; font-weight: 700; max-width: none; } .reading span { font-weight: 500; }
+.panel { display: block; width: 100%; height: auto; max-height: calc(100vh - 190px); min-height: 200px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.panel .shape.body { fill: #dcd9d1; } .panel .band, .panel .well { fill: #26272b; }
+.panel .outline { fill: none; stroke: #c9c6be; stroke-width: 2.5; }
+.panel .t { fill: #3c3d42; font-weight: 600; letter-spacing: .3px; } .panel .ondark { fill: #efece4; }
+.panel .heavy { font-weight: 800; letter-spacing: .8px; } .panel .now { fill: #0b0b0d; } .panel .switch text { letter-spacing: 0; } .panel .switch text:not(.now) { fill: #5a5b60; } .panel .small { fill: #6b6b6e; }
+.panel .knob { cursor: ns-resize; touch-action: none; } .panel .pad { touch-action: none; }
+.panel .hit { fill: transparent; }
+.panel .ring { fill: none; stroke: #5d5f66; stroke-width: 14; }
+.panel .knob .cap { fill: #3a3b41; stroke: #15161a; stroke-width: 2; } .panel .pointer { fill: #f4f1e9; }
+.panel .dot { fill: #efece4; } .panel .mark { fill: #3c3d42; }
+.panel .slot { fill: #3c3d42; } .panel .thumb { fill: #f7f5ef; stroke: #3c3d42; stroke-width: 2; transition: cx .12s; }
+.panel .key .cap { fill: #efece4; } .panel .keyname { fill: #26272b; font-weight: 500; }
+.panel .ring .cap { fill: #efece4; } .panel .hole { fill: #26272b; }
+.panel .pad .cap { fill: #2d2e33; } .panel .rule { stroke: #3c3d42; stroke-width: 3; fill: none; }
+.panel .arc { fill: none; stroke: #a9a69d; stroke-width: 4; }
+.panel .fixed .cap { fill: #f4f1e9; stroke: #55565b; stroke-width: 7; stroke-dasharray: 9 4; } .panel .fixed .pointer { fill: #3c3d42; }
+.panel g.ring { stroke: none; }
+.panel .control:focus-visible .cap, .panel .control:focus-visible .slot { stroke: #0a8f78; stroke-width: 7; }
+.panel.unlinked .control, .panel.unlinked .fixed { pointer-events: none; opacity: .62; }
+.slide { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; font-weight: 600; }
+.slide output { font-variant-numeric: tabular-nums; }
+.slide input { grid-column: 1 / -1; width: 100%; height: 36px; margin: 0; }
+.slide small { grid-column: 1 / -1; } .slide.idle > :not(small) { opacity: .5; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 26px; margin-bottom: 12px; }
+.choice { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 12px; }
+.choice > span { min-width: 108px; font-weight: 600; }
+.choice > div { display: flex; flex-wrap: wrap; } .choice > div button { border-radius: 0; margin-left: -1px; font-weight: 500; padding: 8px 12px; }
+.choice > div button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; } .choice > div button:last-child { border-radius: 0 8px 8px 0; }
+.row .choice { margin: 0; }
+.toggle { font-size: 14px; padding: 4px 12px; }
+.trace { margin: 0 0 8px; } .trace canvas { display: block; width: 100%; height: 170px; background: #101114; border-radius: 8px; }
+.trace figcaption { font-size: 14px; color: var(--mute); margin-top: 4px; } .trace i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-left: 10px; background: var(--sung); } .trace i:first-child { margin-left: 0; } .trace i.heard { background: var(--accent); }
+.keys { display: flex; height: 150px; margin: 14px 0; touch-action: none; user-select: none; -webkit-user-select: none; } .keys.idle { opacity: .45; }
+.slotkey { position: relative; flex: 1; }
+.keys button { padding: 0 0 6px; display: flex; align-items: end; justify-content: center; font-size: 13px; }
+.white { width: 100%; height: 100%; background: #efece4; color: #55565b; border-color: #17181b; border-radius: 0 0 6px 6px; }
+.black { position: absolute; z-index: 1; right: -31%; top: 0; width: 62%; height: 60%; background: #26272b; color: #aaa79f; border-color: #17181b; border-radius: 0 0 5px 5px; }
+.keys button[aria-pressed="true"] { background: #ff7a3d; color: #17181b; border-color: #17181b; }
+label.filepick { display: inline-flex; align-items: center; font-weight: 600; background: var(--button); border: 1px solid #414752; border-radius: 9px; min-height: 44px; padding: 8px 14px; cursor: pointer; } .filepick input { position: absolute; width: 1px; height: 1px; opacity: 0; } .filepick:focus-within { outline: 3px solid var(--accent); }
+label.pick { display: inline-flex; gap: 8px; align-items: center; margin: 0 16px 10px 0; }
+@media (max-width: 520px) { .choice > span { min-width: 100%; } .choice > div button { padding: 8px 9px; font-size: 15px; } .keys { height: 130px; } .slotkey:nth-child(-n+2) { display: none; } .keys .white span, .keys .black span { display: none; } }

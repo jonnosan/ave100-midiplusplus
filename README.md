@@ -1,6 +1,6 @@
 # AVE-100 MIDI++
 
-![The Audota AVE-100 from above, lit](web/public/ave-100.jpg)
+![The Audota AVE-100 from above, lit](public/ave-100.jpg)
 
 Alternative firmware for the **Audota AVE-100** vocal processor, and its front panel as a web page:
 <https://ave100.jamtronix.com>.
@@ -26,11 +26,13 @@ You need the unit and its power supply, Chrome or Edge on a computer, a USB cabl
 from [Audota's updater V1.2.0](https://en.audota.com/downloads). We don't hand out firmware: the installer changes your
 copy of Audota's file in the browser and checks the result by SHA-256. Nothing is uploaded.
 
+The page's Firmware tab goes through it step by step (and lets you practise on a pretend unit first):
+
 1. Get `AVE_100.mr`. On Windows, after running the updater's setup:
    `C:\Program Files (x86)\Audota\AVE-100 Update\Firmware\AVE_100.mr`. On a Mac: inside the disk image, AudotaUpdate,
    Show Package Contents, Contents, MacOS, Firmware.
 2. Switch the unit off (switch on the back), hold **Anti-Feedback + Recorder**, switch it on. Both lights flash red.
-3. Open <https://ave100.jamtronix.com/install/>, choose the file, find the unit, install.
+3. Open <https://ave100.jamtronix.com/#firmware>, choose the file, find the unit, install.
 4. Wait for the unit to restart. Check it passes sound. Switch it off, hold **D + A**, switch it on: it shows up as a
    MIDI port called AVE-100.
 5. Check the way back while nothing is wrong: hold Anti-Feedback + Recorder at power-on, see both lights flash, then
@@ -40,7 +42,7 @@ Never hold **C + B** at power-on: it is a hidden test that overwrites the pads' 
 
 ## Going back to the original firmware
 
-Enter update mode as above, open the installer and choose **Audota's file as it is**. Audota's own updater should also
+Choose **Go back to Audota's firmware** on the Firmware tab: the same steps, with Audota's file as it is. Audota's own updater should also
 work. The first has been done on one unit; Audota's updater has not been tried from this firmware. If an install is
 cut short, the unit may show no lights: enter update mode and install again. Tried once, by switching off part-way
 through writing. Update mode is in a part the install does not write, and it reads the buttons first.
@@ -77,14 +79,31 @@ only reads the lights and switch positions), so treat the MIDI port as full acce
 
 | Folder | What |
 |---|---|
-| `web/` | the panel (Preact) and, in `web/public/install/`, the installer (plain JavaScript) |
-| `kit/` | MIDI port, session, log and panel drawing, from jtx-panel-kit |
+| `src/` | the page (Preact); the installer is in `src/firmware/`, and `recipe.json` there holds our bytes |
+| (dependency) | [jtx-panel-kit](https://github.com/jonnosan/jtx-panel-kit) at a fixed commit (`package.json`): MIDI, the sender, the steps, the look |
 | `firmware/` | our C code and the scripts that make the patch: [firmware/README.md](firmware/README.md) |
 | `altstrument/` | draft entries for the [Altstrument](https://github.com/philmillman/altstrument) catalogue |
-| `tests/` | `npm test` (panel against a model of the unit); `python tests/installer.py AVE_100.mr` (installer, needs Chrome) |
+| `tests/` | `npm test`; with Audota's file too: `AVE_MR=/path/to/AVE_100.mr npm test`. `browser.py` walks the built page in Chrome |
 
-    npm ci && npm test && npm run typecheck && npm run build
+    npm ci && npm test && npm run build
 
-Publishing is by GitHub Pages from the `gh-pages` branch, which holds what `npm run build` writes to `dist/`.
+Publishing is by GitHub Pages from `main` (`.github/workflows/pages.yml`); a branch `next`, if there is one, is at `/next/`.
 
-MIT licence; [third-party notices](THIRD_PARTY.md).
+## What was tried on a real unit
+
+| Part | On a real unit | How |
+|---|---|---|
+| Connecting | no | New here: one tab at a time, and taking the unit over. The page before it, 24 Dec 2026: connecting worked |
+| The panel, both ways | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
+| Pitch, echo, reverb, Recorder, Anti-Feedback | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
+| The voice follows notes | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
+| Harmony from chords | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
+| Following MIDI clock | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
+| Setting the MIDI channel | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
+| Settings files | yes | On our AVE-100 through the page before this one, 24 Dec 2026; this one sends the same messages |
+| Putting our firmware on | no | On our AVE-100 through the page before this one, 24 Dec 2026. This one's installer is new: it sends the same bytes, on a pretend unit |
+| Going back to Audota's firmware | no | On our AVE-100 through the page before this one, 24 Dec 2026. This one's installer is new: it sends the same bytes, on a pretend unit |
+| Installing again after one that was cut off | no | On our AVE-100 through the page before this one, 24 Dec 2026. This one's installer is new: it sends the same bytes, on a pretend unit. Tried once, switched off part-way through writing |
+| Firefox | no | Not tried |
+
+MIT licence; [third-party notices](THIRD-PARTY.md).

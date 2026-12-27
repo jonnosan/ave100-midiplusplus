@@ -1,6 +1,6 @@
 {
   "name": "ave100-midiplusplus",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "AVE-100 MIDI++: firmware and browser panel for the Audota AVE-100.",
   "license": "MIT",
@@ -8,11 +8,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run typecheck && vite build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
+    "jtx-panel-kit": "file:../jtx-panel-kit-v1",
     "preact": "11.2.0"
   },
   "devDependencies": {
