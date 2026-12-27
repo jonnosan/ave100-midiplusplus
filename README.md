@@ -85,6 +85,6 @@ only reads the lights and switch positions), so treat the MIDI port as full acce
 
     npm ci && npm test && npm run typecheck && npm run build
 
-Publishing is by GitHub Pages from the `gh-pages` branch, which holds what `npm run build` writes to `dist/`.
+Publishing is by GitHub Pages from `main` (`.github/workflows/pages.yml`); a branch `next`, if there is one, is at `/next/`.
 
 MIT licence; [third-party notices](THIRD_PARTY.md).
