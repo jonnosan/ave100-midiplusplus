@@ -79,7 +79,7 @@ export function Help({ go, m }: { m: Model; go: (t: string) => void }) {
       <ul>
         <li><Out to={SOURCES.firmware}>The source code of the firmware</Out></li>
         <li><Out to={SOURCES.page}>Source of this page, install guide and licence</Out></li>
-        <li><Out to="https://github.com/jonnosan/jtx-undocumented-midi-details/tree/main/ave-100">Technical notes on the AVE-100</Out></li>
+        <li><Out to={SOURCES.notes}>Technical notes on the AVE-100, on the Jamtronix wiki</Out></li>
         <li><Out to="https://en.audota.com/downloads">Audota's manual and updater</Out></li>
       </ul>
       <h2>Credits</h2>
